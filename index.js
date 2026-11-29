@@ -2,7 +2,8 @@ const moduleAlias = require('module-alias');
 const path = require('path');
 
 // Register alias for internal monorepo packages
-moduleAlias.addAlias('@enode-restaurant', path.join(__dirname, 'node_modules/@M-M-Tech-House/enode-restaurant-package/packages'));
+// Alias @enode-restaurant -> paquete interno del monorepo (node_modules raiz lo enlaza via symlink)
+moduleAlias.addAlias('@enode-restaurant', path.join(__dirname, '../../packages/enode-restaurant-package/packages'));
 
 const express = require('express');
 const cors = require('cors');
