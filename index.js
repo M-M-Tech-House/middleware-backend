@@ -1,9 +1,15 @@
 const moduleAlias = require('module-alias');
 const path = require('path');
+const fs = require('fs');
 
 // Register alias for internal monorepo packages
-// Alias @enode-restaurant -> paquete interno del monorepo (node_modules raiz lo enlaza via symlink)
-moduleAlias.addAlias('@enode-restaurant', path.join(__dirname, '../../packages/enode-restaurant-package/packages'));
+// Alias @enode-restaurant -> paquete interno.
+// 1. En el monorepo local: ../../packages/enode-restaurant-package
+// 2. En despliegues aislados (Vercel): node_modules/@M-M-Tech-House/enode-restaurant-package
+const monorepoAliasPath = path.join(__dirname, '../../packages/enode-restaurant-package/packages');
+const nodeModulesAliasPath = path.join(__dirname, 'node_modules/@M-M-Tech-House/enode-restaurant-package/packages');
+const aliasTarget = fs.existsSync(monorepoAliasPath) ? monorepoAliasPath : nodeModulesAliasPath;
+moduleAlias.addAlias('@enode-restaurant', aliasTarget);
 
 const express = require('express');
 const cors = require('cors');
